@@ -27,6 +27,7 @@ export const eventSchemas: ReadonlyMap<string, EventSchema> = new Map<string, Ev
         mode: "strict",
         properties: {
             "placement": { type: "string", required: true, enum: ["hero", "header"] },
+            "variant": { type: "string", required: true },
         },
     }],
     ["Task Filter Changed", {
