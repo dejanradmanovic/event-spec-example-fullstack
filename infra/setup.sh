@@ -24,5 +24,13 @@ for source in /repo/sources/*.yaml; do
     event-spec admin apps create "$app.yaml"
   fi
 done
+
+# The server can answer that its database is locked, so try again:
+# https://github.com/dejanradmanovic/event-spec/issues/620
+attempt=1
 # shellcheck disable=SC2046
-event-spec publish $(find /repo/specs -name '*.yaml' | sort)
+until event-spec publish $(find /repo/specs -name '*.yaml' | sort); do
+  [ "$attempt" -lt 3 ] || exit 1
+  attempt=$((attempt + 1))
+  sleep 1
+done

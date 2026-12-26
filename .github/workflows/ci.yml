@@ -11,6 +11,11 @@ on:
         description: event-spec release to test instead of the pinned one, such as 0.17.0-rc.1
         required: false
 
+# A new push or label replaces the pull request's run in progress.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   packages: read   # event-spec's packages are on GitHub Packages
