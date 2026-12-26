@@ -1,5 +1,6 @@
 # What actually happened, sent once the database has it: a retry or an ad blocker in the
 # browser can't lose or repeat these.
+$schema: https://event-spec.io/schemas/source/v1
 name: api
 platform: server
 language: typescript
