@@ -1,0 +1,18 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: signup_started
+display_name: Signup Started
+description: A visitor opened the sign-up form from a call to action.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: onboarding
+owner: growth
+type: track
+event_name: Signup Started
+required: true
+properties:
+  placement:
+    type: string
+    required: true
+    enum: [hero, header]
+    description: Which call to action was clicked.

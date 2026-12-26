@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: task_created
+display_name: Task Created
+description: A task was saved.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: tasks
+owner: core-app
+type: track
+event_name: Task Created
+required: true
+properties:
+  task_id:
+    type: string
+    required: true
+    description: Task identifier.
+  open_task_count:
+    type: integer
+    required: true
+    minimum: 1
+    description: The user's open tasks, including this one.

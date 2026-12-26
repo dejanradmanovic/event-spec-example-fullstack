@@ -1,0 +1,22 @@
+version: 2
+registries:
+  # A classic token with read:packages, saved as a Dependabot secret of this repository.
+  github-packages:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{ secrets.PACKAGES_READ_TOKEN }}
+updates:
+  - package-ecosystem: npm
+    directory: /
+    registries: [github-packages]
+    schedule:
+      interval: weekly
+    groups:
+      event-spec:
+        patterns: ["@dejanradmanovic/event-spec-*"]
+      opentelemetry:
+        patterns: ["@opentelemetry/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

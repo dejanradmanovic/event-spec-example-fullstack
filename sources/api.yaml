@@ -1,0 +1,18 @@
+# What actually happened, sent once the database has it: a retry or an ad blocker in the
+# browser can't lose or repeat these.
+name: api
+platform: server
+language: typescript
+events:
+  - accounts/account_created
+  - users/user_identified
+  - tasks/task_created
+  - tasks/task_completed
+  - billing/plan_upgraded
+destinations: [relay]
+output:
+  path: ./packages/analytics-api/src
+  package: "@tasklight/analytics-api"
+audit:
+  path: ./apps/api/src
+  coverage_min: 100

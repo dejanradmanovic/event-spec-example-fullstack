@@ -1,0 +1,23 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: task_filter_changed
+display_name: Task Filter Changed
+description: Someone switched the filter above their task list.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: tasks
+owner: core-app
+type: track
+event_name: Task Filter Changed
+required: true
+properties:
+  filter:
+    type: string
+    required: true
+    enum: [all, open, done]
+    description: The filter now selected.
+  result_count:
+    type: integer
+    required: true
+    minimum: 0
+    description: Tasks shown with the new filter.

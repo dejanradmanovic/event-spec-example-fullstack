@@ -1,0 +1,24 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: page_viewed
+display_name: Page Viewed
+description: A page was shown, on load or after an in-app navigation.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: navigation
+owner: growth
+# A track event, not type page: Amplitude has no page call, and drops them.
+type: track
+event_name: Page Viewed
+required: true
+properties:
+  page:
+    type: string
+    required: true
+    enum: [home, signup, tasks, not_found]
+    description: Which page.
+  path:
+    type: string
+    required: true
+    pattern: "^/"
+    description: URL path, without the query string.

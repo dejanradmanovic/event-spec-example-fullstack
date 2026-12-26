@@ -1,0 +1,8 @@
+version: 1
+workspace: tasklight
+# The specs live here, next to the apps that send the events.
+registry:
+  mode: local
+specs_dir: ./specs
+sources_dir: ./sources
+destinations_dir: ./destinations

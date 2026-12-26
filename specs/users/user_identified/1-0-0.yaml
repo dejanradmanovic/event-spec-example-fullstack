@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: user_identified
+display_name: User Identified
+description: Sets the user's traits, when the account is created and when its plan changes.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: users
+owner: core-app
+type: identify
+event_name: User Identified
+required: true
+properties:
+  plan:
+    type: string
+    required: true
+    enum: [free, pro]
+    description: Current plan.
+  signed_up_at:
+    type: string
+    required: true
+    description: When the account was created, in ISO 8601.

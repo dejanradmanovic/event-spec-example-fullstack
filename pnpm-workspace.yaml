@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version of event-spec for the whole repository. Its packages are released together.
+catalog:
+  "@dejanradmanovic/event-spec-api": 0.16.0
+  "@dejanradmanovic/event-spec-hooks-logging": 0.16.0
+  "@dejanradmanovic/event-spec-hooks-otel": 0.16.0
+  "@dejanradmanovic/event-spec-provider": 0.16.0
+  typescript: ^7.1.2
+  vite: ^8.4.6
+  vitest: ^5.1.2
+
+onlyBuiltDependencies:
+  - esbuild

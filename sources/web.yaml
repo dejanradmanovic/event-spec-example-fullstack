@@ -1,0 +1,16 @@
+# What people do in the browser: views and clicks, whether or not anything comes of them.
+name: web
+platform: web
+language: typescript
+events:
+  - navigation/page_viewed
+  - onboarding/signup_started
+  - tasks/task_filter_changed
+  - billing/upgrade_clicked
+destinations: [relay]
+output:
+  path: ./packages/analytics-web/src
+  package: "@tasklight/analytics-web"
+audit:
+  path: ./apps/web/src
+  coverage_min: 100

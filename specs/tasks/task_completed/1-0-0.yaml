@@ -1,0 +1,22 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: task_completed
+display_name: Task Completed
+description: A task was marked as done.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: tasks
+owner: core-app
+type: track
+event_name: Task Completed
+required: true
+properties:
+  task_id:
+    type: string
+    required: true
+    description: Task identifier.
+  minutes_open:
+    type: number
+    required: true
+    minimum: 0
+    description: Minutes between creating and completing the task.

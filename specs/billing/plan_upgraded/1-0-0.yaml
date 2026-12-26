@@ -1,0 +1,33 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: plan_upgraded
+display_name: Plan Upgraded
+description: An account moved to a paid plan.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: billing
+owner: growth
+type: track
+event_name: Plan Upgraded
+required: true
+properties:
+  from_plan:
+    type: string
+    required: true
+    enum: [free]
+    description: Plan before the upgrade.
+  to_plan:
+    type: string
+    required: true
+    enum: [pro]
+    description: Plan after the upgrade.
+  price_cents:
+    type: integer
+    required: true
+    minimum: 0
+    description: Monthly price in cents.
+  currency:
+    type: string
+    required: true
+    pattern: "^[A-Z]{3}$"
+    description: ISO 4217 currency code.

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      event-spec-version:
+        description: event-spec release to test instead of the pinned one, such as 0.17.0-rc.1
+        required: false
+
+permissions:
+  contents: read
+  packages: read   # event-spec's packages are on GitHub Packages
+
+env:
+  NODE_AUTH_TOKEN: ${{ github.token }}
+
+jobs:
+  # The plan: valid specs, no breaking change by accident, committed wrappers up to date, and
+  # every event sent by the app that owns it.
+  specs:
+    name: Specs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # for the breaking-change comment
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dejanradmanovic/event-spec/validate@v0.16.0
+        with:
+          version: ${{ inputs.event-spec-version || '0.16.0' }}
+          strict: true
+          fail-on: breaking
+      - uses: dejanradmanovic/event-spec/generate@v0.16.0
+        id: generate
+        with:
+          version: ${{ inputs.event-spec-version || '0.16.0' }}
+      - name: The committed wrappers match the specs
+        if: steps.generate.outputs.changed == 'true'
+        run: |
+          git status --short
+          git diff
+          echo "::error::Run 'pnpm specs:generate' and commit the result."
+          exit 1
+      - uses: dejanradmanovic/event-spec/audit@v0.16.0
+        with:
+          version: ${{ inputs.event-spec-version || '0.16.0' }}
+          strict: true
+
+  apps:
+    name: Apps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/install
+        with:
+          event-spec-version: ${{ inputs.event-spec-version }}
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  e2e:
+    name: End to end
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/install
+        with:
+          event-spec-version: ${{ inputs.event-spec-version }}
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - uses: dejanradmanovic/event-spec-example-infra@main
+        with:
+          event-spec-version: ${{ inputs.event-spec-version || '0.16.0' }}
+          publish-schemas: false
+      - run: node scripts/infra.mjs setup
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright
+          path: test-results

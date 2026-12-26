@@ -1,0 +1,9 @@
+{
+  "name": "@tasklight/analytics-web",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": { "typecheck": "tsc" },
+  "dependencies": { "@dejanradmanovic/event-spec-api": "catalog:" },
+  "devDependencies": { "typescript": "catalog:" }
+}

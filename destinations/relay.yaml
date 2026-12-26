@@ -1,0 +1,9 @@
+$schema: "https://event-spec.io/schemas/destination/v1"
+# The event-spec registry server's relay. It holds the vendor keys and decides which vendors
+# get the events, so neither app knows them.
+name: relay
+provider: event-spec
+config:
+  base_url: "${EVENT_SPEC_RELAY_URL}"
+  api_key: "${EVENT_SPEC_RELAY_API_KEY}"
+  secret_type: env_var

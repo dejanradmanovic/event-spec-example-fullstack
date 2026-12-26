@@ -1,0 +1,18 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: upgrade_clicked
+display_name: Upgrade Clicked
+description: Someone clicked an upgrade button. The upgrade itself is plan_upgraded.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: billing
+owner: growth
+type: track
+event_name: Upgrade Clicked
+required: true
+properties:
+  placement:
+    type: string
+    required: true
+    enum: [task_limit, header]
+    description: Where the button was.

@@ -1,0 +1,18 @@
+$schema: https://event-spec.io/schemas/event/v1
+name: account_created
+display_name: Account Created
+description: An account was saved. Carries the visitor's anonymous ID, which joins their earlier browser events to the new user.
+version: 1-0-0
+changelog: Initial version
+status: active
+namespace: accounts
+owner: growth
+type: track
+event_name: Account Created
+required: true
+properties:
+  plan:
+    type: string
+    required: true
+    enum: [free, pro]
+    description: Plan the account starts on.
