@@ -1,5 +1,5 @@
-import { Client, ValidationHook, type Provider } from '@dejanradmanovic/event-spec-api';
-import { EventSpecProvider } from '@dejanradmanovic/event-spec-provider';
+import { Client, ValidationHook, type Provider } from '@event-spec/api';
+import { EventSpecProvider } from '@event-spec/provider-event-spec';
 import {
   EventSpec,
   destinationProviders,

@@ -1,4 +1,4 @@
-import { NoopProvider, type TrackMessage } from '@dejanradmanovic/event-spec-api';
+import { NoopProvider, type TrackMessage } from '@event-spec/api';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { MemoryRouter } from 'react-router';

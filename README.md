@@ -20,14 +20,7 @@ infra/, scripts/         the local relay and its setup
 
 ## Running it
 
-You need Node 24 or later, pnpm, and Docker. GitHub Packages asks for a token even for public
-packages, so give pnpm one with the `read:packages` scope, once:
-
-```bash
-pnpm config set "//npm.pkg.github.com/:_authToken" "<your token>"
-```
-
-Then:
+You need Node 24 or later, pnpm, and Docker.
 
 ```bash
 pnpm install
@@ -97,5 +90,3 @@ updated, and the pull request needs the `breaking-change` label.
 
 To run them yourself: `pnpm specs:validate`, `pnpm specs:audit`, `pnpm typecheck`, `pnpm test`,
 `pnpm build`, then `pnpm infra:up` and `pnpm e2e`.
-
-Dependabot needs a `PACKAGES_READ_TOKEN` secret (a token with `read:packages`) to update event-spec.

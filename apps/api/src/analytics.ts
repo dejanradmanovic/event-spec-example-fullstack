@@ -4,10 +4,10 @@ import {
   ValidationHook,
   type Provider,
   type TransactionContext,
-} from '@dejanradmanovic/event-spec-api';
-import { LoggingHook } from '@dejanradmanovic/event-spec-hooks-logging';
-import { OtelHook } from '@dejanradmanovic/event-spec-hooks-otel';
-import { EventSpecProvider } from '@dejanradmanovic/event-spec-provider';
+} from '@event-spec/api';
+import { LoggingHook } from '@event-spec/hooks-logging';
+import { OtelHook } from '@event-spec/hooks-otel';
+import { EventSpecProvider } from '@event-spec/provider-event-spec';
 import { EventSpec, destinationProviders, schemaLookup } from '@tasklight/analytics-api';
 import type { FastifyBaseLogger } from 'fastify';
 import type { Config } from './config';

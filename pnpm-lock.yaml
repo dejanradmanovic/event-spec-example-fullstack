@@ -6,12 +6,18 @@ settings:
 
 catalogs:
   default:
-    '@dejanradmanovic/event-spec-api':
-      specifier: 0.16.0
-      version: 0.16.0
-    '@dejanradmanovic/event-spec-provider':
-      specifier: 0.16.0
-      version: 0.16.0
+    '@event-spec/api':
+      specifier: 0.22.0
+      version: 0.22.0
+    '@event-spec/hooks-logging':
+      specifier: 0.22.0
+      version: 0.22.0
+    '@event-spec/hooks-otel':
+      specifier: 0.22.0
+      version: 0.22.0
+    '@event-spec/provider-event-spec':
+      specifier: 0.22.0
+      version: 0.22.0
     typescript:
       specifier: ^7.1.2
       version: 7.1.2
@@ -35,18 +41,18 @@ importers:
 
   apps/api:
     dependencies:
-      '@dejanradmanovic/event-spec-api':
+      '@event-spec/api':
         specifier: 'catalog:'
-        version: 0.16.0
-      '@dejanradmanovic/event-spec-hooks-logging':
+        version: 0.22.0
+      '@event-spec/hooks-logging':
         specifier: 'catalog:'
-        version: 0.16.0(@dejanradmanovic/event-spec-api@0.16.0)
-      '@dejanradmanovic/event-spec-hooks-otel':
+        version: 0.22.0(@event-spec/api@0.22.0)
+      '@event-spec/hooks-otel':
         specifier: 'catalog:'
-        version: 0.16.0(@dejanradmanovic/event-spec-api@0.16.0)(@opentelemetry/api@1.10.0)
-      '@dejanradmanovic/event-spec-provider':
+        version: 0.22.0(@event-spec/api@0.22.0)(@opentelemetry/api@1.10.0)
+      '@event-spec/provider-event-spec':
         specifier: 'catalog:'
-        version: 0.16.0(@dejanradmanovic/event-spec-api@0.16.0)
+        version: 0.22.0(@event-spec/api@0.22.0)
       '@fastify/cookie':
         specifier: ^11.1.6
         version: 11.1.6
@@ -93,12 +99,12 @@ importers:
 
   apps/web:
     dependencies:
-      '@dejanradmanovic/event-spec-api':
+      '@event-spec/api':
         specifier: 'catalog:'
-        version: 0.16.0
-      '@dejanradmanovic/event-spec-provider':
+        version: 0.22.0
+      '@event-spec/provider-event-spec':
         specifier: 'catalog:'
-        version: 0.16.0(@dejanradmanovic/event-spec-api@0.16.0)
+        version: 0.22.0(@event-spec/api@0.22.0)
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
@@ -163,9 +169,9 @@ importers:
 
   packages/analytics-api:
     dependencies:
-      '@dejanradmanovic/event-spec-api':
+      '@event-spec/api':
         specifier: 'catalog:'
-        version: 0.16.0
+        version: 0.22.0
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -173,9 +179,9 @@ importers:
 
   packages/analytics-web:
     dependencies:
-      '@dejanradmanovic/event-spec-api':
+      '@event-spec/api':
         specifier: 'catalog:'
-        version: 0.16.0
+        version: 0.22.0
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -194,25 +200,6 @@ packages:
   '@babel/runtime@7.29.20':
     resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
-
-  '@dejanradmanovic/event-spec-api@0.16.0':
-    resolution: {integrity: sha512-UYgnf5OdZ8eWPHnE91Oway+AmtlDruJRJnJ//aOszZor5chxOomx3gskpXq4pQLNJ8IKq6uUfYLikzAP183Gdw==, tarball: https://npm.pkg.github.com/download/@dejanradmanovic/event-spec-api/0.16.0/16017fdd7c46ced0c4c89a6fadc21eb9b160f4d8}
-
-  '@dejanradmanovic/event-spec-hooks-logging@0.16.0':
-    resolution: {integrity: sha512-06gDBtxle7YSZ7axEme1XGfkC8T/dCvnq0uhB04hbjBMP43JUiPs+xypQqE6rXazFp3nTYf6wnN0njyQSBD/SQ==, tarball: https://npm.pkg.github.com/download/@dejanradmanovic/event-spec-hooks-logging/0.16.0/825bea3113040e24cacce2435a4bc7c37a71edbc}
-    peerDependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
-
-  '@dejanradmanovic/event-spec-hooks-otel@0.16.0':
-    resolution: {integrity: sha512-DQ6uB6GD3UuyltJ1DZKict7GaBmcQFXa37BD8CZZKhjLy9Zi7mhlxE2fTSxNJS+F5SoR7tbv8d2TOkQxT6diow==, tarball: https://npm.pkg.github.com/download/@dejanradmanovic/event-spec-hooks-otel/0.16.0/a488b80e39eab8d06a1d9d0da030fe952429cca9}
-    peerDependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
-      '@opentelemetry/api': ^1.0.0
-
-  '@dejanradmanovic/event-spec-provider@0.16.0':
-    resolution: {integrity: sha512-QAH5cjZmRcPYHFGY01HFS2hNieh4yCpooM7wy9c5YpndH/YG409BcLPhdxeoJmGKF2pLZIznzBHvsQ6df5U2iQ==, tarball: https://npm.pkg.github.com/download/@dejanradmanovic/event-spec-provider/0.16.0/4a38e1e0a35655b2047e6c9afbffa84a627bba56}
-    peerDependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -369,6 +356,25 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@event-spec/api@0.22.0':
+    resolution: {integrity: sha512-rNbtwOunYHF77HjLtHGphCcQo4REm04LIFEhG3oqzfGmXsynarzMF90GY19Z9rbrsubMs/oW/Hnvj5HHtDhCdw==}
+
+  '@event-spec/hooks-logging@0.22.0':
+    resolution: {integrity: sha512-bhgIjgmnEqE6kZ4Ms9hHuSrgNsDb9VP3ITS2NM+dLGdrr8QxVDSo2dl06gNlyqOt3lb3H7X4uXM7hu6LXWnaZw==}
+    peerDependencies:
+      '@event-spec/api': 0.22.0
+
+  '@event-spec/hooks-otel@0.22.0':
+    resolution: {integrity: sha512-pVew9vEO7giA+E3oeVV201ntq6nLWzYpDjWi2PRKGPJKXFn7Nc2Hc1+UyExhdIZ8Ms92qncEL+cnscQ24Q/QzQ==}
+    peerDependencies:
+      '@event-spec/api': 0.22.0
+      '@opentelemetry/api': ^1.0.0
+
+  '@event-spec/provider-event-spec@0.22.0':
+    resolution: {integrity: sha512-/kqBf2HhUyLxMmoJC2twpfKZv8kT/Xp6k7JKavj7V8+k+k9GT9dzC1EJNJ94iimifsCwRxJhduGRobeeCkgiDQ==}
+    peerDependencies:
+      '@event-spec/api': 0.22.0
 
   '@exodus/bytes@1.16.0':
     resolution: {integrity: sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==}
@@ -1731,23 +1737,6 @@ snapshots:
 
   '@babel/runtime@7.29.20': {}
 
-  '@dejanradmanovic/event-spec-api@0.16.0':
-    dependencies:
-      ajv: 8.20.0
-
-  '@dejanradmanovic/event-spec-hooks-logging@0.16.0(@dejanradmanovic/event-spec-api@0.16.0)':
-    dependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
-
-  '@dejanradmanovic/event-spec-hooks-otel@0.16.0(@dejanradmanovic/event-spec-api@0.16.0)(@opentelemetry/api@1.10.0)':
-    dependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
-      '@opentelemetry/api': 1.10.0
-
-  '@dejanradmanovic/event-spec-provider@0.16.0(@dejanradmanovic/event-spec-api@0.16.0)':
-    dependencies:
-      '@dejanradmanovic/event-spec-api': 0.16.0
-
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -1825,6 +1814,23 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@event-spec/api@0.22.0':
+    dependencies:
+      ajv: 8.20.0
+
+  '@event-spec/hooks-logging@0.22.0(@event-spec/api@0.22.0)':
+    dependencies:
+      '@event-spec/api': 0.22.0
+
+  '@event-spec/hooks-otel@0.22.0(@event-spec/api@0.22.0)(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@event-spec/api': 0.22.0
+      '@opentelemetry/api': 1.10.0
+
+  '@event-spec/provider-event-spec@0.22.0(@event-spec/api@0.22.0)':
+    dependencies:
+      '@event-spec/api': 0.22.0
 
   '@exodus/bytes@1.16.0': {}
 

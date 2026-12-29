@@ -12,13 +12,12 @@ runs:
       with:
         node-version: 24
         cache: pnpm
-        registry-url: https://npm.pkg.github.com
     - shell: bash
       env:
         VERSION: ${{ inputs.event-spec-version }}
       run: |
         if [ -n "$VERSION" ]; then
-          sed -i -E "s|(\"@dejanradmanovic/event-spec-[a-z-]+\": ).*|\1$VERSION|" pnpm-workspace.yaml
+          sed -i -E "s|(\"@event-spec/[a-z0-9-]+\": ).*|\1$VERSION|" pnpm-workspace.yaml
           pnpm install --no-frozen-lockfile
         else
           pnpm install --frozen-lockfile

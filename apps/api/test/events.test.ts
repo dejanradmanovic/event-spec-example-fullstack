@@ -2,7 +2,7 @@ import {
   NoopProvider,
   type IdentifyMessage,
   type TrackMessage,
-} from '@dejanradmanovic/event-spec-api';
+} from '@event-spec/api';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { buildApp } from '../src/app';
