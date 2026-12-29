@@ -4,6 +4,6 @@
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": { "typecheck": "tsc" },
-  "dependencies": { "@dejanradmanovic/event-spec-api": "catalog:" },
+  "dependencies": { "@event-spec/api": "catalog:" },
   "devDependencies": { "typescript": "catalog:" }
 }

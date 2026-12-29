@@ -1,6 +1,6 @@
 import cookie from '@fastify/cookie';
 import fastifyStatic from '@fastify/static';
-import type { Provider } from '@dejanradmanovic/event-spec-api';
+import type { Provider } from '@event-spec/api';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { resolve } from 'node:path';
 import { Analytics } from './analytics';

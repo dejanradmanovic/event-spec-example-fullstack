@@ -15,7 +15,7 @@ const infra = join(root, '.infra');
 const state = join(infra, '.state');
 
 // The server runs the same event-spec release as the packages.
-const version = /"@dejanradmanovic\/event-spec-api": *(\S+)/.exec(
+const version = /"@event-spec\/api": *(\S+)/.exec(
   readFileSync(join(root, 'pnpm-workspace.yaml'), 'utf8'),
 )[1];
 const env = {

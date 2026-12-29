@@ -18,10 +18,6 @@ concurrency:
 
 permissions:
   contents: read
-  packages: read   # event-spec's packages are on GitHub Packages
-
-env:
-  NODE_AUTH_TOKEN: ${{ github.token }}
 
 jobs:
   # The plan: valid specs, no breaking change by accident, committed wrappers up to date, and
@@ -34,15 +30,15 @@ jobs:
       pull-requests: write   # for the breaking-change comment
     steps:
       - uses: actions/checkout@v7
-      - uses: dejanradmanovic/event-spec/validate@v0.16.0
+      - uses: dejanradmanovic/event-spec/validate@v0.22.0
         with:
-          version: ${{ inputs.event-spec-version || '0.16.0' }}
+          version: ${{ inputs.event-spec-version || '0.22.0' }}
           strict: true
           fail-on: breaking
-      - uses: dejanradmanovic/event-spec/generate@v0.16.0
+      - uses: dejanradmanovic/event-spec/generate@v0.22.0
         id: generate
         with:
-          version: ${{ inputs.event-spec-version || '0.16.0' }}
+          version: ${{ inputs.event-spec-version || '0.22.0' }}
       - name: The committed wrappers match the specs
         if: steps.generate.outputs.changed == 'true'
         run: |
@@ -50,9 +46,9 @@ jobs:
           git diff
           echo "::error::Run 'pnpm specs:generate' and commit the result."
           exit 1
-      - uses: dejanradmanovic/event-spec/audit@v0.16.0
+      - uses: dejanradmanovic/event-spec/audit@v0.22.0
         with:
-          version: ${{ inputs.event-spec-version || '0.16.0' }}
+          version: ${{ inputs.event-spec-version || '0.22.0' }}
           strict: true
 
   apps:
@@ -79,7 +75,7 @@ jobs:
       - run: pnpm build
       - uses: dejanradmanovic/event-spec-example-infra@main
         with:
-          event-spec-version: ${{ inputs.event-spec-version || '0.16.0' }}
+          event-spec-version: ${{ inputs.event-spec-version || '0.22.0' }}
           publish-schemas: false
       - run: node scripts/infra.mjs setup
       - run: pnpm e2e
